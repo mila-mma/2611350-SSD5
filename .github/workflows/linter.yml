@@ -1,0 +1,26 @@
+name: Linter check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-format:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.9"
+
+      - name: Install Ruff
+        run: pip install ruff==0.4.4
+
+      - name: Run linter check
+        run: ruff check src tests
+
+      - name: Run formatter check
+        run: ruff format --check src tests
