@@ -8,6 +8,7 @@ from calculator.calculator import Calculator, InvalidInputException
 
 class TestAddition:
     """Tests for the add method."""
+
     @pytest.mark.parametrize("value", [1_000_001, -1_000_001])
     def test_add_rejects_out_of_range_inputs(self, value):
         calc = Calculator()
@@ -17,7 +18,6 @@ class TestAddition:
 
         with pytest.raises(InvalidInputException):
             calc.add(1, value)
-
 
     def test_add_positive_numbers(self):
         """Test adding two positive numbers."""
@@ -125,12 +125,14 @@ class TestSubtraction:
         calc = Calculator()
         assert calc.subtract(10, 10) == 0
 
+
 class TestMultiplication:
     """Tests for the multiply method."""
 
     def test_multiply_positive_numbers(self):
         calc = Calculator()
         assert calc.multiply(5, 10) == 50
+
 
 class TestDivision:
     """Tests for the divide method."""
@@ -144,5 +146,3 @@ class TestDivision:
         calc = Calculator()
         with pytest.raises(ValueError, match="Cannot divide by zero"):
             calc.divide(5, 0)
-
-

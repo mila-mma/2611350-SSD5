@@ -1,5 +1,3 @@
-import os
-
 """
 A simple calculator module with basic arithmetic operations.
 """
@@ -7,6 +5,7 @@ A simple calculator module with basic arithmetic operations.
 
 class InvalidInputException(Exception):
     """Exception raised when input values are outside the valid range."""
+
     pass
 
 
@@ -20,7 +19,6 @@ class Calculator:
                 raise InvalidInputException("Input outside the allowed range")
 
     def add(self, a, b):
-
         """Add two numbers.
 
         Args:
@@ -86,8 +84,3 @@ class Calculator:
         if b == 0:
             raise ValueError("Cannot divide by zero")
         return a / b
-
-
-
-
-
